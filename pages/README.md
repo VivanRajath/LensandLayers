@@ -16,8 +16,8 @@ At the top of each file:
 Everything below the second `---` is the page. Bold, links and headings work the same way as in
 the blog: see `blog/README.md`.
 
-**Post a job:** in `careers.md`, add a heading such as `### Video Editor` under "Open roles" and
-describe the role below it. Delete it when the role is filled.
+**Careers page:** `heading` is the big line and `description` is the text under it. To post a job, write it below
+the second `---`, starting with a heading such as `## Video Editor`.
 
 **Change the email for job applications:** edit `careersEmail` in `src/data.ts`.
 

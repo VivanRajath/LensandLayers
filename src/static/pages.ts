@@ -16,6 +16,8 @@ import { button, esc, layout } from "./layout";
 type Page = {
   path: string;
   title: string;
+  /** Big heading, when it differs from the title */
+  heading?: string;
   description: string;
   /** Pages between Home and this one, for the breadcrumbs */
   parents?: { title: string; path: string }[];
@@ -24,8 +26,8 @@ type Page = {
   /** schema.org details for search engines */
   data: object;
   body: string;
-  /** Closing line and button; "Ready to be seen?" unless set */
-  cta?: string;
+  /** Leaves out the closing "Ready to be seen?" */
+  noCta?: boolean;
 };
 
 const business = {
@@ -230,16 +232,16 @@ function about(): Page {
 }
 
 function careers(): Page {
-  const { title, description, html } = readText("pages/careers.md");
+  const { title, description, details, html } = readText("pages/careers.md");
   const mail = `mailto:${contact.careersEmail}?subject=${encodeURIComponent("Job application: your name and role")}`;
   return {
     path: "/careers",
     title,
+    heading: details.heading,
     description,
     data: { "@type": "WebPage", name: title, description, url: `${SITE}/careers`, publisher: business },
-    body: `${textRows(`<span class="mono-label">Apply by email</span><a class="dot-link" href="${mail}">${contact.careersEmail}</a>`, html)}`,
-    cta: `<p class="display">Want to join us?</p>
-      ${button("Email your application", mail)}`,
+    body: `<div class="pg-text">${button("Email us", mail)}${html}</div>`,
+    noCta: true,
   };
 }
 
@@ -276,14 +278,12 @@ function render(template: string, p: Page) {
         <nav class="pg-crumbs mono-label" aria-label="Breadcrumb"><ol>${crumbs
           .map((c) => (c === p ? `<li aria-current="page">${esc(c.title)}</li>` : `<li><a href="${c.path}">${esc(c.title)}</a></li>`))
           .join("")}</ol></nav>
-        <h1 class="display">${esc(p.title)}</h1>
+        <h1 class="display">${esc(p.heading || p.title)}</h1>
         <p>${esc(p.description)}</p>
       </header>
       ${p.body}
     </article>
-    <aside class="pg-cta">
-      ${p.cta ?? `<p class="display">Ready to be seen?</p>\n      ${button("Work with us", "/#contact")}`}
-    </aside>`;
+    ${p.noCta ? "" : `<aside class="pg-cta"><p class="display">Ready to be seen?</p>${button("Work with us", "/#contact")}</aside>`}`;
   // Functions, so that "$" in a text (prices) is never read as a replacement pattern
   return template.replace("<!--page:head-->", () => head).replace("<!--page:body-->", () => layout(body));
 }
