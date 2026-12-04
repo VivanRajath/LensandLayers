@@ -9,7 +9,7 @@
   background: var(--black) radial-gradient(closest-side, rgba(35,55,255,0.42), rgba(35,55,255,0.1) 55%, transparent 78%) no-repeat right calc(var(--glow) * -0.3) top calc(var(--glow) * -0.2) / var(--glow) var(--glow);
   color: var(--white);
 }
-.pg-body main { max-width: 90rem; margin: 0 auto; padding: 0 var(--gutter) clamp(4rem, 9vw, 8rem); }
+.pg-body main { padding: 0 var(--gutter) clamp(4rem, 9vw, 8rem); }
 .pg-body main .mono-label { color: rgba(255,255,255,0.55); }
 .pg-body .btn-brand:hover { background: var(--white); --btn-fg: var(--ink); }
 
@@ -27,7 +27,7 @@
 }
 
 /* ---------- Headings ---------- */
-.pg-hero { padding: clamp(3rem, 8vw, 7rem) 0 clamp(2rem, 4.5vw, 4rem); animation: pgIn 0.9s var(--ease-out) both; }
+.pg-hero { padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(2rem, 3.5vw, 3rem); animation: pgIn 0.9s var(--ease-out) both; }
 .pg-hero .display { margin: 1rem 0 1.25rem; overflow-wrap: break-word; text-wrap: balance; }
 .pg-hero p { max-width: 42rem; font-size: clamp(1rem, 1.4vw, 1.1875rem); color: rgba(255,255,255,0.72); }
 .pg-crumbs ol { display: flex; flex-wrap: wrap; gap: 0.375rem 0.625rem; margin: 0; padding: 0; list-style: none; }
@@ -37,7 +37,7 @@
 
 /* Photo with the site's corner dots */
 .pg-frame { position: relative; aspect-ratio: 16 / 9; background: radial-gradient(60% 70% at 50% 50%, rgba(35,55,255,0.35), transparent 75%) #16171e; }
-@media (min-width: 992px) { .pg-post > .pg-frame { aspect-ratio: 21 / 9; } }
+@media (min-width: 992px) { .pg-post > .pg-frame { aspect-ratio: 21 / 9; max-height: 80svh; } }
 .pg-frame img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- List of posts ---------- */
@@ -50,14 +50,17 @@
 .pg-list a:hover h2, .pg-list a:hover .dot-link { color: #8b97ff; }
 
 /* ---------- One post ---------- */
-.pg-cols { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 44rem); gap: clamp(2rem, 6vw, 7rem); margin-top: clamp(2.5rem, 5vw, 5rem); }
+.pg-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 46rem); gap: clamp(2rem, 4vw, 4rem); margin-top: clamp(2rem, 3.5vw, 3rem); }
+.pg-cols.is-row { padding-top: clamp(1.75rem, 3vw, 2.5rem); border-top: 1px solid rgba(255,255,255,0.14); }
+.pg-cols > h2 { position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; text-wrap: balance; }
 .pg-side { position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; display: grid; gap: 0.375rem; justify-items: start; }
 .pg-side .dot-link { margin-top: 1.25rem; padding: 0.5rem 0; }
 .pg-side .dot-link:hover { color: #8b97ff; }
 
 .pg-text { font-size: clamp(1rem, 1.2vw, 1.0625rem); line-height: 1.75; color: rgba(255,255,255,0.78); overflow-wrap: break-word; }
 .pg-text > * + * { margin-top: 1.25rem; }
-.pg-text h2 { margin-top: 3rem; font-family: var(--font-display); font-stretch: 112%; font-weight: 600; font-size: clamp(1.375rem, 2.2vw, 1.75rem); line-height: 1.2; color: var(--white); }
+.pg-text h2 { margin-top: 3rem; }
+.pg-text h2, .pg-cols > h2 { font-family: var(--font-display); font-stretch: 112%; font-weight: 600; font-size: clamp(1.375rem, 2.2vw, 1.75rem); line-height: 1.2; color: var(--white); }
 .pg-text h3 { margin-top: 2rem; font-size: 1.125rem; font-weight: 600; line-height: 1.35; color: var(--white); }
 .pg-text strong { font-weight: 600; color: var(--white); }
 .pg-text a { color: #a3adff; transition: color 0.3s; }
@@ -72,7 +75,7 @@
 .pg-text th, .pg-text td { padding: 0.625rem 1rem 0.625rem 0; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.14); }
 
 /* ---------- Services ---------- */
-.pg-cols.is-service { grid-template-columns: minmax(0, 20rem) minmax(0, 44rem); margin-top: 0; }
+.pg-cols.is-service { margin-top: 0; }
 .pg-poster { position: relative; width: 100%; }
 .pg-poster img { width: 100%; height: auto; max-height: calc(100svh - var(--header-h) - 4rem); object-fit: cover; }
 .pg-text a.btn { color: inherit; }
@@ -100,7 +103,8 @@
 /* ---------- Tablets ---------- */
 @media (max-width: 991px) {
   .pg-menu { display: block; }
-  .pg-cols, .pg-cols.is-service { grid-template-columns: minmax(0, 44rem); gap: 2rem; }
+  .pg-cols { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .pg-cols > h2 { position: static; }
   .pg-poster { max-width: 24rem; }
   .pg-side { position: static; display: flex; align-items: center; gap: 0.75rem; }
   .pg-side .dot-link { margin: 0 0 0 auto; }

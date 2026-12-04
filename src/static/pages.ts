@@ -56,6 +56,18 @@ function readText(file: string) {
   return { title, description, details, html: marked.parse(body, { async: false }), fail };
 }
 
+/** Page text in two columns: each "##" heading on the left, what it says on the right. `side` sits beside the opening lines. */
+function textRows(side: string, html: string) {
+  const [intro, ...sections] = html.split("<h2>");
+  return [
+    `<div class="pg-cols"><div class="pg-side">${side}</div><div class="pg-text">${intro}</div></div>`,
+    ...sections.map((part) => {
+      const [heading, text] = part.split("</h2>");
+      return `<section class="pg-cols is-row"><h2>${heading}</h2><div class="pg-text">${text}</div></section>`;
+    }),
+  ].join("");
+}
+
 /* ---------- Blog ---------- */
 
 const DOTS = '<i class="dot tl"></i><i class="dot tr"></i><i class="dot bl"></i><i class="dot br"></i>';
@@ -121,16 +133,9 @@ function blog(): Page[] {
           publisher: business,
         },
         body: `${p.image ? frame(p.image, p.imageAlt) : ""}
-      <div class="pg-cols">
-        <div class="pg-side">
-          <span class="mono-label">Published</span>
+      ${textRows(`<span class="mono-label">Published</span>
           ${showDate(p.date)}
-          <a class="dot-link" href="/blogs">All blogs</a>
-        </div>
-        <div class="pg-text">
-${p.html}
-        </div>
-      </div>`,
+          <a class="dot-link" href="/blogs">All blogs</a>`, p.html)}`,
       }),
     ),
   ];
@@ -183,7 +188,7 @@ function services(): Page[] {
         <div class="pg-side">
           <div class="pg-poster"><picture>
             <source media="(max-width: 991px)" srcset="${s.img.compact}" />
-            <img src="${s.img.src}" srcset="${s.img.srcSet}" sizes="20rem" alt="${esc(s.alt)}" />
+            <img src="${s.img.src}" srcset="${s.img.srcSet}" sizes="(max-width: 991px) 24rem, 40vw" alt="${esc(s.alt)}" />
           </picture>${DOTS}</div>
         </div>
         <div class="pg-text">
@@ -211,12 +216,7 @@ function about(): Page {
       url: `${SITE}/about`,
       mainEntity: { ...business, employee: team.map((m) => ({ "@type": "Person", name: m.name, jobTitle: m.role, url: `${SITE}/${m.slug}` })) },
     },
-    body: `<div class="pg-cols">
-        <div class="pg-side"><span class="mono-label">About us</span><a class="dot-link" href="#team">Meet the team</a></div>
-        <div class="pg-text">
-${html}
-        </div>
-      </div>
+    body: `${textRows(`<span class="mono-label">About us</span><a class="dot-link" href="#team">Meet the team</a>`, html)}
       <section class="pg-section" id="team"><h2 class="display">Our team</h2>
         <ul class="pg-team">
           ${team
@@ -237,12 +237,7 @@ function careers(): Page {
     title,
     description,
     data: { "@type": "WebPage", name: title, description, url: `${SITE}/careers`, publisher: business },
-    body: `<div class="pg-cols">
-        <div class="pg-side"><span class="mono-label">Apply by email</span><a class="dot-link" href="${mail}">${contact.careersEmail}</a></div>
-        <div class="pg-text">
-${html}
-        </div>
-      </div>`,
+    body: `${textRows(`<span class="mono-label">Apply by email</span><a class="dot-link" href="${mail}">${contact.careersEmail}</a>`, html)}`,
     cta: `<p class="display">Want to join us?</p>
       ${button("Email your application", mail)}`,
   };
