@@ -25,7 +25,7 @@ const CONFIG = {
   SHEET_NAME: "Enquiries",
   BRAND: "Lens & Layers Digital Solutions",
   /** Where team notifications go and where visitor replies land. Leave "" to skip notifications. */
-  TEAM_EMAIL: "",
+  TEAM_EMAIL: "info@lensandlayers.in",
   WEBSITE: "https://lensandlayers.in",
 };
 

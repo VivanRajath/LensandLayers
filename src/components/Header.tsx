@@ -93,6 +93,7 @@ export default function Header() {
   }, []);
 
   const go = (href: string) => (e: React.MouseEvent) => {
+    if (!href.startsWith("#")) return; // a page of its own (/blogs): let the link work normally
     e.preventDefault();
     setOpen(false);
     setTimeout(() => scrollTo(href), open ? 450 : 0);

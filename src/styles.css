@@ -438,6 +438,8 @@ ul { list-style: none; margin: 0; padding: 0; }
 .svc-stage { position: relative; width: var(--frame-w); }
 .svc-frame { position: relative; width: var(--frame-w); height: var(--frame-h); z-index: 2; color: var(--s-ink); transition: color 0.6s; }
 .svc-layer { position: absolute; inset: 0; overflow: hidden; background: #222; }
+/* The pictures are links; the pinned column around them lets clicks through */
+.svc-layer, .svc-strip-item { pointer-events: auto; }
 .svc-layer[data-i] { clip-path: inset(100% 0% 0% 0%); }
 .svc-layer img { width: 100%; height: 100%; object-fit: cover; will-change: transform; }
 .svc-strip { position: absolute; top: 0; left: 0; width: var(--frame-w); height: var(--frame-h); z-index: 1; }
@@ -855,7 +857,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   .svc-group-label { position: static; display: block; margin-bottom: 1.5rem; }
   .svc-item { min-height: 0; color: var(--i-off); }
   .svc-item-media { display: block; padding-top: 1.25rem; }
-  .svc-item-media-inner { aspect-ratio: 3 / 4; max-width: 26rem; overflow: hidden; }
+  .svc-item-media-inner { display: block; aspect-ratio: 3 / 4; max-width: 26rem; overflow: hidden; }
   .svc-item-media img { width: 100%; height: 100%; object-fit: cover; }
   .svc-item-inner { width: 100%; padding: 1.375rem 0 3.5rem; }
   .svc-item-head { margin-bottom: 1.75rem; }

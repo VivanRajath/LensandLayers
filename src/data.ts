@@ -220,9 +220,11 @@ export const industries = [
 ];
 
 export const nav = [
-  { label: "Services", href: "#services" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
   { label: "Studio", href: "#studio" },
   { label: "Team", href: "#team" },
+  { label: "Blogs", href: "/blogs" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -242,6 +244,8 @@ export const socialLinks = {
  */
 export const contact = {
   email: "info@lensandlayers.in",
+  /** Where the careers page sends applications */
+  careersEmail: "info@lensandlayers.in",
   phone: "+91 70195 63706",
   hours: "Mon – Fri · 10:00 AM – 6:00 PM",
 };

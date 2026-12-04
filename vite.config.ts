@@ -4,6 +4,7 @@ import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { team, profileUrl, type TeamMember } from "./src/team";
 import { businessJsonLd, homeSnapshot, memberJsonLd, memberSnapshot, sitemap } from "./src/seo";
+import { loadPages, staticPages } from "./src/static/pages";
 
 const escapeHtml = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -54,7 +55,7 @@ function memberPages(): Plugin {
 
 /**
  * Search-engine markup for the home page (business details and a plain-HTML copy of the text,
- * see src/seo.ts) and the sitemap, generated so it always lists every team member.
+ * see src/seo.ts) and the sitemap, generated so it always lists every page.
  */
 function seo(): Plugin {
   return {
@@ -64,7 +65,7 @@ function seo(): Plugin {
       return html.replace("<!--seo:jsonld-->", businessJsonLd()).replace("<!--seo:snapshot-->", homeSnapshot());
     },
     writeBundle(options) {
-      writeFileSync(join(options.dir!, "sitemap.xml"), sitemap());
+      writeFileSync(join(options.dir!, "sitemap.xml"), sitemap(loadPages().map((p) => p.path)));
     },
   };
 }
@@ -92,17 +93,19 @@ function adminPage(adminPath: string | undefined): Plugin {
 }
 
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), seo(), memberPages(), adminPage(loadEnv(mode, process.cwd(), "").ADMIN_PATH)],
+  plugins: [react(), seo(), staticPages(), memberPages(), adminPage(loadEnv(mode, process.cwd(), "").ADMIN_PATH)],
   build: {
     rollupOptions: {
       // Main site plus the static legal pages (served as /privacy and /terms on Cloudflare Pages),
-      // the team-member page template (written out per member by memberPages), the private
+      // the team-member page template (written out per member by memberPages), the
+      // template for the blog, service, about and careers pages (see src/static/pages.ts), the private
       // team-kit page (see adminPage) and 404.html (Cloudflare Pages serves it for unknown URLs).
       input: {
         main: "index.html",
         privacy: "privacy.html",
         terms: "terms.html",
         member: "member.html",
+        static: "src/static/page.html",
         admin: "admin.html",
         notFound: "404.html",
       },

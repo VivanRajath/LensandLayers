@@ -12,7 +12,7 @@ import Icon from "./Icon";
 type Theme = "intro" | "dark" | "light";
 
 /** Images shown side by side before they slide together into the single sticky frame. */
-const strip = [introImage, ...allServices.slice(0, 3).map((s) => ({ ...s.img, alt: s.alt }))];
+const strip = allServices.slice(0, 3);
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -93,7 +93,7 @@ export default function Services() {
             stagger: { each: 0.03, from: "end" },
             duration: 1,
           })
-          .to(".svc-strip-item", { opacity: 0, duration: 0.1 }, ">-0.05")
+          .to(".svc-strip-item", { autoAlpha: 0, duration: 0.1 }, ">-0.05")
           .fromTo(".svc-lead", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6 }, 0.25)
           .fromTo(".svc-meta", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.7);
 
@@ -207,20 +207,20 @@ export default function Services() {
             <div className="svc-stage">
               <SwipeHint target={stripRef} />
               <div className="svc-strip" ref={stripRef}>
-                {strip.slice(1).map((s, i) => (
-                  <div className="svc-strip-item" key={i} style={{ left: `calc(${i + 1} * (var(--frame-w) + var(--strip-gap)))` }}>
-                    <PosterImg p={s} alt="" />
-                  </div>
+                {strip.map((s, i) => (
+                  <a className="svc-strip-item" href={`/services/${s.id}`} tabIndex={-1} key={s.id} style={{ left: `calc(${i + 1} * (var(--frame-w) + var(--strip-gap)))` }}>
+                    <PosterImg p={s.img} alt="" />
+                  </a>
                 ))}
               </div>
               <div className="svc-frame">
                 <div className="svc-layer is-base">
-                  <PosterImg p={strip[0]} alt="" />
+                  <PosterImg p={introImage} alt="" />
                 </div>
                 {allServices.map((s, i) => (
-                  <div className="svc-layer" data-i={i} key={s.id}>
+                  <a className="svc-layer" href={`/services/${s.id}`} tabIndex={-1} data-i={i} key={s.id}>
                     <PosterImg p={s.img} alt="" />
-                  </div>
+                  </a>
                 ))}
                 <i className="dot tl" /><i className="dot tr" /><i className="dot bl" /><i className="dot br" />
               </div>
@@ -244,9 +244,9 @@ export default function Services() {
                   <article className={`svc-item${idx === active ? " is-active" : ""}`} id={s.id} key={s.id}>
                     <span className="svc-item-line" />
                     <div className="svc-item-media">
-                      <div className="svc-item-media-inner">
+                      <a className="svc-item-media-inner" href={`/services/${s.id}`}>
                         <PosterImg p={s.img} alt={s.alt} loading="lazy" />
-                      </div>
+                      </a>
                     </div>
                     <div className="svc-item-inner">
                       <div className="svc-item-head">
@@ -262,6 +262,7 @@ export default function Services() {
                           {s.body.map((p, i) => (
                             <p key={i}>{p}</p>
                           ))}
+                          <a className="dot-link" href={`/services/${s.id}`}>More about {s.name}</a>
                         </div>
                         <a href="#contact" className="btn btn-pill svc-item-btn" onClick={(e) => { e.preventDefault(); scrollTo("#contact"); }}>
                           <span className="btn-label" data-text={s.cta}>{s.cta}</span>

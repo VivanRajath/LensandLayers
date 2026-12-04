@@ -64,7 +64,7 @@ export function businessJsonLd() {
       itemListElement: groups.flatMap((g) =>
         g.items.map((s) => ({
           "@type": "Offer",
-          itemOffered: { "@type": "Service", name: s.name, description: s.body[0], url: `${SITE}/#${s.id}` },
+          itemOffered: { "@type": "Service", name: s.name, description: s.body[0], url: `${SITE}/services/${s.id}` },
         })),
       ),
     },
@@ -98,7 +98,7 @@ ${contact.phone ? `<li>Phone: ${esc(contact.phone)}</li>` : ""}
 <li>Hours: ${esc(contact.hours)}</li>
 <li>Studio: <a href="${esc(studioAddress.maps)}">${esc(studioAddress.lines.join(", "))}</a></li>
 </ul></section>
-<p><a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Use</a></p>`;
+<p><a href="/about">About us</a> · <a href="/services">Services</a> · <a href="/blogs">Blogs</a> · <a href="/careers">Careers</a> · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Use</a></p>`;
 
 /** Text of the home page as plain HTML. */
 export function homeSnapshot() {
@@ -106,7 +106,7 @@ export function homeSnapshot() {
     .map(
       (g) => `<h3>${esc(g.label)}</h3>` +
         g.items
-          .map((s) => `<article id="${s.id}"><h4>${esc(s.name)}</h4><p>${esc(s.tagline)}</p>${s.body.map((p) => `<p>${esc(p)}</p>`).join("")}</article>`)
+          .map((s) => `<article id="${s.id}"><h4><a href="/services/${s.id}">${esc(s.name)}</a></h4><p>${esc(s.tagline)}</p>${s.body.map((p) => `<p>${esc(p)}</p>`).join("")}</article>`)
           .join(""),
     )
     .join("");
@@ -135,8 +135,8 @@ export function memberSnapshot(m: TeamMember) {
 }
 
 /** Every indexable page; lastmod is the build date. */
-export function sitemap(date = new Date().toISOString().slice(0, 10)) {
-  const urls = [`${SITE}/`, `${SITE}/privacy`, `${SITE}/terms`, ...team.map((m) => profileUrl(m.slug))];
+export function sitemap(paths: string[], date = new Date().toISOString().slice(0, 10)) {
+  const urls = [`${SITE}/`, `${SITE}/privacy`, `${SITE}/terms`, ...paths.map((p) => SITE + p), ...team.map((m) => profileUrl(m.slug))];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url>\n    <loc>${u}</loc>\n    <lastmod>${date}</lastmod>\n  </url>`).join("\n")}

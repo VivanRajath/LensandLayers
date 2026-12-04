@@ -48,9 +48,10 @@ export default function Footer() {
             <div className="footer-links">
               <a href="#top" onClick={go("#top")}>Home</a>
               <a href="#studio" onClick={go("#studio")}>Studio</a>
-              <a href="#services" onClick={go("#services")} className="is-current">Services</a>
-              <a href="#">About us</a>
-              <a href="#">Careers</a>
+              <a href="/services" className="is-current">Services</a>
+              <a href="/blogs">Blogs</a>
+              <a href="/about">About us</a>
+              <a href="/careers">Careers</a>
               <a href="#contact" onClick={go("#contact")}>Contact us</a>
             </div>
           </div>
