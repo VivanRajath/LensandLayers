@@ -1,11 +1,12 @@
 /**
  * Turns the text files in /blog and /pages into plain HTML pages. Used by vite.config.ts.
  *   blog/posts/<name>.md      → /blogs/<name>, listed on /blogs
+ *   blog/blog-images/*         → /blog-images/*  (<name>.webp is that post's photo)
  *   pages/services/<id>.md    → /services/<id>, listed on /services (ids come from src/data.ts)
  *   pages/about.md, careers.md → /about, /careers
  * How to edit them: blog/README.md and pages/README.md.
  */
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { marked } from "marked";
 import type { Plugin } from "vite";
@@ -77,13 +78,17 @@ const frame = (src = "", alt = "") => `<div class="pg-frame">${src && `<img src=
 const showDate = (date: string) =>
   `<time class="mono-label" datetime="${date}">${new Date(date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>`;
 
+const IMAGES = join(process.cwd(), "blog", "blog-images");
+
 function blog(): Page[] {
   const posts = readdirSync(join(process.cwd(), "blog", "posts"))
     .filter((f) => f.endsWith(".md"))
     .map((f) => {
       const { title, description, details, html, fail } = readText(`blog/posts/${f}`);
-      const { date = "", keywords, image, imageAlt } = details;
+      const { date = "", keywords, imageAlt = title } = details;
       const slug = f.replace(/\.md$/, "");
+      // blog/blog-images/<slug>.webp wins; otherwise the "image:" line, if any
+      const image = existsSync(join(IMAGES, `${slug}.webp`)) ? `/blog-images/${slug}.webp` : details.image;
       if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) fail("use only small letters, numbers and single dashes in the file name.");
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) fail("date must look like 2026-12-04.");
       return { path: `/blogs/${slug}`, title, description, date, keywords, image, imageAlt, html };
@@ -299,7 +304,8 @@ export function staticPages(): Plugin {
     name: "static-pages",
     configureServer(server) {
       server.middlewares.use((req, _res, next) => {
-        if (find(req.url)) req.url = `/${TEMPLATE}`;
+        if (req.url?.startsWith("/blog-images/")) req.url = `/blog${req.url}`;
+        else if (find(req.url)) req.url = `/${TEMPLATE}`;
         next();
       });
     },
@@ -323,6 +329,7 @@ export function staticPages(): Plugin {
         writeFileSync(file, render(template, p));
       }
       rmSync(join(dir, "src"), { recursive: true });
+      cpSync(IMAGES, join(dir, "blog-images"), { recursive: true, filter: (f) => !f.endsWith(".md") });
     },
   };
 }

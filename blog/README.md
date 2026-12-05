@@ -15,13 +15,13 @@ Each file in `blog/posts` is one blog post. You only ever need to touch that fol
    description: One or two sentences. Google shows this under the title.
    date: 2026-12-04
    keywords: product photography Bangalore, ecommerce photography
-   image: /blog/my-photo.webp
    imageAlt: What the photo shows
    ---
    ```
 
    `title`, `description` and `date` are needed. Delete the other lines if you don't use them.
-   The photo is shown wide (16:9), so pick one that still works with its top and bottom trimmed.
+   **Photo:** put it in `blog/blog-images`, named like the post: `product-photography-tips.webp`.
+   Make it 16:9 (about 1600 × 900). `imageAlt` describes it for Google and screen readers. No photo? The post simply has none.
 3. Write the post below the second `---`.
 4. Commit and push. The page, the list at `/blogs` and the sitemap update on their own.
 
@@ -38,10 +38,9 @@ address, so old links to it stop working.
 | Heading | `## Heading` |
 | Smaller heading | `### Heading` |
 | Bullet list | `- item` on each line |
-| Photo | `![what it shows](/blog/photo.webp)` |
+| Photo | `![what it shows](/blog-images/photo.webp)` |
 
-Leave an empty line between paragraphs. Put photos in `public/blog` (create the folder the
-first time); photos linked from other websites are blocked by the site's security rules.
+Leave an empty line between paragraphs. Put photos in `blog/blog-images`; photos linked from other websites are blocked by the site's security rules.
 
 ## Pages you can link keywords to
 

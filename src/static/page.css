@@ -39,7 +39,8 @@
 
 /* Photo with the site's corner dots */
 .pg-frame { position: relative; aspect-ratio: 16 / 9; background: radial-gradient(60% 70% at 50% 50%, rgba(35,55,255,0.35), transparent 75%) #16171e; }
-@media (min-width: 992px) { .pg-post > .pg-frame { aspect-ratio: 21 / 9; max-height: 80svh; } }
+/* Whole photo, never cropped (titles on blog photos stay readable); short screens get a narrower one */
+.pg-post > .pg-frame { max-width: min(100%, 80svh * 16 / 9); margin-inline: auto; }
 .pg-frame img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- List of posts ---------- */
