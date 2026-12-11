@@ -82,7 +82,7 @@ function doPost(e) {
 
     // 2. Emails. Failures are logged on the row but the visitor still gets a success.
     stage = "email";
-    let status = "sent";
+    let status = "sent from " + Session.getEffectiveUser().getEmail();
     try {
       sendThankYou(data);
     } catch (mailErr) {
@@ -122,8 +122,20 @@ function doGet() {
 function setup() {
   const sheet = getSheet();
   const me = Session.getEffectiveUser().getEmail();
-  MailApp.sendEmail(me, CONFIG.BRAND + " contact form is connected", "Enquiries will be saved to:\n" + sheet.getParent().getUrl());
-  console.log("OK — sheet: " + sheet.getParent().getUrl() + " · test email sent to " + me + " · emails left today: " + MailApp.getRemainingDailyQuota());
+  GmailApp.sendEmail(me, CONFIG.BRAND + " contact form is connected", "Enquiries will be saved to:\n" + sheet.getParent().getUrl());
+  console.log("OK. Sheet: " + sheet.getParent().getUrl() + ". Test email sent from and to " + me + ". Emails left today: " + MailApp.getRemainingDailyQuota());
+}
+
+/**
+ * Sends the branded thank-you email to TEST_TO, so you can check it without using the website.
+ * Put your own address in TEST_TO, choose "testThankYou" in the toolbar and press Run.
+ * The log shows which account sent it; the email also appears in that account's "Sent" folder.
+ */
+const TEST_TO = "";
+function testThankYou() {
+  if (!TEST_TO) throw new Error('Put an email address in TEST_TO first, e.g. const TEST_TO = "you@gmail.com";');
+  sendThankYou({ name: "Test Visitor", email: TEST_TO, phone: "", company: "Test company", service: "SEO", message: "This is a test of the thank-you email.", page: CONFIG.WEBSITE });
+  console.log("Thank-you email sent from " + Session.getEffectiveUser().getEmail() + " to " + TEST_TO + ". Emails left today: " + MailApp.getRemainingDailyQuota());
 }
 
 /* ---------- Emails ----------
@@ -200,11 +212,6 @@ function mailRows(rows) {
 
 function thankYouHtml(d) {
   const first = d.name.split(/\s+/)[0];
-  const steps = [
-    ["We reply within one working day", "A real person from our team, not an auto-responder."],
-    ["A short discovery call", "Your goals, audience and timeline in about 20 minutes."],
-    ["Ideas, plan and quote", "A clear proposal with deliverables and pricing."],
-  ];
   const body =
     '<p style="margin:0 0 16px">Hi ' + esc(first) + ",</p>" +
     '<p style="margin:0 0 24px">Thank you for reaching out. We have received your enquiry and our team will get in touch with you within one working day with ideas and next steps.</p>' +
@@ -214,17 +221,7 @@ function thankYouHtml(d) {
       ["Company", esc(d.company)],
       ["Message", esc(d.message).replace(/\n/g, "<br>")],
     ]) +
-    '<p style="margin:32px 0 4px;font:bold 12px/1.4 ' + MAIL.FONT + ';letter-spacing:2px;text-transform:uppercase;color:' + MAIL.BLUE + '">What happens next</p>' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' +
-    steps
-      .map(
-        (s, i) =>
-          '<tr><td valign="top" style="width:44px;padding:14px 0 0"><div style="width:30px;height:30px;background:' + MAIL.BLUE +
-          ";color:#ffffff;font:bold 13px/30px " + MAIL.FONT + ';text-align:center">0' + (i + 1) + "</div></td>" +
-          '<td valign="top" style="padding:14px 0 0;font:15px/1.5 ' + MAIL.FONT + ';color:#555555"><strong style="color:#111111">' + s[0] + "</strong><br>" + s[1] + "</td></tr>",
-      )
-      .join("") +
-    "</table>" +
+    '<div style="height:8px"></div>' +
     mailButton("Chat with us on WhatsApp", MAIL.WHATSAPP) +
     '<p style="margin:24px 0 0">Anything urgent? Simply reply to this email or call us on <a href="tel:' + MAIL.PHONE.replace(/[^\d+]/g, "") + '" style="color:' + MAIL.BLUE +
     ';text-decoration:none;font-weight:bold">' + MAIL.PHONE + "</a>.</p>" +
@@ -264,23 +261,22 @@ function sendThankYou(d) {
   const text =
     "Hi " + d.name.split(/\s+/)[0] + ",\n\nThank you for reaching out. We have received your enquiry and our team will get in touch with you within one working day with ideas and next steps.\n\n" +
     "Anything urgent? Reply to this email or call " + MAIL.PHONE + ".\n\nWarm regards,\nThe Lens & Layers team\n" + CONFIG.WEBSITE;
-  const opts = { to: d.email, subject: "Thank you for contacting " + CONFIG.BRAND, body: text, htmlBody: thankYouHtml(d), name: CONFIG.BRAND };
+  const opts = { htmlBody: thankYouHtml(d), name: CONFIG.BRAND };
   if (CONFIG.TEAM_EMAIL) opts.replyTo = CONFIG.TEAM_EMAIL;
-  MailApp.sendEmail(opts);
+  // GmailApp (not MailApp) so every thank-you appears in the sender's Gmail "Sent" folder,
+  // and any bounce arrives in that inbox.
+  GmailApp.sendEmail(d.email, "Thank you for contacting " + CONFIG.BRAND, text, opts);
 }
 
 function notifyTeam(d, sheetUrl) {
-  MailApp.sendEmail({
-    to: CONFIG.TEAM_EMAIL,
-    replyTo: d.email,
-    name: "Lens & Layers website",
-    subject: "New website enquiry: " + d.name + (d.service ? " (" + d.service + ")" : ""),
-    body:
+  GmailApp.sendEmail(
+    CONFIG.TEAM_EMAIL,
+    "New website enquiry: " + d.name + (d.service ? " (" + d.service + ")" : ""),
       "Name: " + d.name + "\nEmail: " + d.email + "\nPhone: " + (d.phone || "-") + "\nCompany: " + (d.company || "-") + "\nServices: " + (d.service || "-") +
       "\n\nMessage:\n" + (d.message || "-") + "\n\nSent from: " + (d.page || "-") +
       "\n\nAll enquiries: " + sheetUrl,
-    htmlBody: teamHtml(d, sheetUrl),
-  });
+    { replyTo: d.email, name: "Lens & Layers website", htmlBody: teamHtml(d, sheetUrl) },
+  );
 }
 
 function getSpreadsheet() {

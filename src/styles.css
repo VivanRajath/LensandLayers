@@ -575,11 +575,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 .cta-direct a { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.5s var(--ease); }
 .cta-direct a:hover { background-size: 100% 1px; }
 
-.cta-steps { list-style: none; margin: 0.625rem 0 0; padding: 0; display: grid; gap: 1.125rem; }
-.cta-steps li { display: grid; grid-template-columns: 2.125rem 1fr; gap: 0.875rem; }
-.cta-steps li > span { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--brand); padding-top: 0.1875rem; }
-.cta-steps strong { display: block; font-weight: 600; font-size: 0.9375rem; }
-.cta-steps p { font-size: 0.8438rem; color: rgba(255,255,255,0.55); }
 
 /* ---------- Form panel ---------- */
 .cf-panel {

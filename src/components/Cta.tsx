@@ -10,11 +10,6 @@ type Errors = Partial<Record<"name" | "email" | "phone" | "consent", string>>;
 const SERVICE_OPTIONS = [...allServices.map((s) => s.name), "Something else"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-const steps = [
-  { n: "01", t: "We reply within one working day", d: "A real person from the team, not an auto-responder." },
-  { n: "02", t: "A short discovery call", d: "Your goals, audience and timeline in 20 minutes." },
-  { n: "03", t: "Ideas, plan & quote", d: "A clear proposal with deliverables and pricing." },
-];
 
 /** Closing call-to-action: contact details on the left, enquiry form on the right. */
 export default function Cta() {
@@ -170,18 +165,6 @@ export default function Cta() {
               </dd>
             </div>
           </dl>
-
-          <ol className="cta-steps cta-fade" aria-label="What happens next">
-            {steps.map((s) => (
-              <li key={s.n}>
-                <span>{s.n}</span>
-                <div>
-                  <strong>{s.t}</strong>
-                  <p>{s.d}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
         </div>
 
         {/* Right: the form */}
@@ -196,7 +179,7 @@ export default function Cta() {
               </svg>
               <h3>Thank you, {sentTo.name}.</h3>
               <p>
-                Your enquiry is in. We've sent a confirmation to <strong>{sentTo.email}</strong> — our team will get in
+                Your enquiry is in. We've sent a confirmation to <strong>{sentTo.email}</strong>. Our team will get in
                 touch within one working day.
               </p>
               <button type="button" className="cf-again" onClick={() => setStatus("idle")}>
