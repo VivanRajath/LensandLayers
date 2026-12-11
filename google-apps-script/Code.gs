@@ -6,6 +6,9 @@
  *   2. Emails the visitor a thank-you ("our team will get in touch").
  *   3. Optionally emails the team a notification (set TEAM_EMAIL below).
  *
+ * Emails are sent from the Google account that deploys this script, so deploy it while signed in
+ * as info@lensandlayers.in.
+ *
  * Setup / after any edit:
  *   1. Paste this file into the Apps Script editor and fill in CONFIG.
  *      - If the script was opened from a Sheet (Extensions → Apps Script), leave SPREADSHEET_ID "".
@@ -21,7 +24,7 @@
 
 const CONFIG = {
   /** Leave "" when this script is attached to the sheet; otherwise the sheet's ID. */
-  SPREADSHEET_ID: "1k7LKJUDPgsf4sJRnnUvuXKyLNBKgJpdTGouFXW4tSYk",
+  SPREADSHEET_ID: "1vpvq2Qcy-NRGJIuBzCzMkPx8JfNn5yORFkgg_6vylJY",
   SHEET_NAME: "Enquiries",
   BRAND: "Lens & Layers Digital Solutions",
   /** Where team notifications go and where visitor replies land. Leave "" to skip notifications. */
