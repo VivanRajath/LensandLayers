@@ -39,6 +39,10 @@
   Cache-Control: public, max-age=604800
 /qr/*
   Cache-Control: public, max-age=604800
+# Pictures used in emails: mail apps load them from other sites
+/email/*
+  Cache-Control: public, max-age=604800
+  ! Cross-Origin-Resource-Policy
 
 /.well-known/security.txt
   Content-Type: text/plain; charset=utf-8
